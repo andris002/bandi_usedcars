@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/vue@3.5.13/dist/vue.global.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+</head>
+<body>
+    <div id="app">
+        <div class="vehpanel" v-show="open">
+            <div class="ownedvehs">
+                <div v-for="(item, index) in ownedvehs" :key="index">
+                    <span>{{item.plate}}</span>
+                    <div class="icons">
+                        <i class="bi" @click="selectedveh.plate === item.plate ? selectedveh = {} : selectedveh = item" :class="selectedveh.plate === item.plate ? 'bi-dash' : 'bi-plus'"></i>
+                    </div>
+                </div>
+            </div>
+            <span></span>
+            <div class="shopvehs">
+                <h1> {{currentShop.name}} </h1>
+                <hr>
+                <div class="shopveh-cont">
+                    <div v-for="(item, index) in currentShop.veh" :key="index">
+                        {{item.name}} - {{item.plate}}
+                        <div class="icons">
+                            <span :style="item.price <= userdata.money ? 'color: var(--greenColor)' : 'color: var(--redColor)'"> {{item.price}}$ </span>
+                            <i class="bi bi-arrow-counterclockwise" @click="Remove(item)" v-if="userdata.identifier === item.owner"></i>
+                            <i class="fa-solid fa-car-side" @click="TesztVeh(item)"></i>
+                            <i class="bi bi-cart" @click="Buy(item)" v-if="userdata.identifier !== item.owner"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="placecar" v-if="selectedveh.plate">
+                    {{selectedveh?.plate}}
+                    <input type="number" v-model="selectedveh.price" min="1" placeholder="Vehicle Price">
+                    <input type="text" v-model="selectedveh.name" placeholder="Vehicle name">
+                    <i class="bi bi-check2-circle" @click="Sellveh()"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
