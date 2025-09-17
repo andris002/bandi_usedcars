@@ -119,6 +119,7 @@ RegisterNuiCallback('tesztveh', function(data, cb)
 
     while time ~= 0 do
         Wait(1000)
+        if not IsPedInAnyVehicle(ped, false) then break end
         time = time - 1000
         lib.showTextUI(('%ss'):format(time/1000), {
             icon = 'clock'
